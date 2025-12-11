@@ -1,0 +1,72 @@
+# generated: 2025-12-11
+# project: AI Showroom
+# project_key: AI_SHOWROOM
+# tracking_system: file-system
+# story_location: docs/sprint-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - drafted: Story file created in stories folder
+#   - ready-for-dev: Draft approved, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - completed: Retrospective has been done by *retrospective
+#
+# WORKFLOW NOTES:
+# ===============
+# - Mark epic as 'in-progress' when starting work on its first story
+# - SM typically drafts next story ONLY after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then Dev runs code-review (fresh context, ideally different LLM)
+
+generated: 2025-12-11
+project: AI Showroom
+project_key: AI_SHOWROOM
+tracking_system: file-system
+story_location: docs/sprint-artifacts
+
+development_status:
+  # Epic 1: Project Foundation & Admin Configuration
+  epic-1: in-progress
+  1-1-project-initialization-database-schema: done
+  1-2-admin-authentication-rls-setup: done
+  1-3-service-slot-configuration-feature: ready-for-dev
+  1-4-driver-management-crud: ready-for-dev
+  1-5-emergency-mode-kill-switch: backlog
+  epic-1-retrospective: optional
+
+  # Epic 2: Core Voice AI Booking Agent
+  epic-2: backlog
+  2-1-vapi-webhook-handler-security: backlog
+  2-2-caller-identification-lookup: backlog
+  2-3-slot-query-availability-logic: backlog
+  2-4-booking-creation-modification: backlog
+  2-5-faq-knowledge-base-integration: backlog
+  epic-2-retrospective: optional
+
+  # Epic 3: Manager "God Mode" Dashboard
+  epic-3: backlog
+  3-1-real-time-dashboard-shell-layout: backlog
+  3-2-live-booking-board-read-list: backlog
+  3-3-manual-booking-operations-crud: backlog
+  3-4-live-call-visualizer-component: backlog
+  3-5-outbound-campaign-manager: backlog
+  epic-3-retrospective: optional
+
+  # Epic 4: Driver Logistics & Loop Closure
+  epic-4: backlog
+  4-1-auto-assignment-logic-backend: backlog
+  4-2-driver-mobile-view-frontend: backlog
+  4-3-manual-dispatch-override: backlog
+  4-4-task-status-updates-driver-actions: backlog
+  epic-4-retrospective: optional
