@@ -1,6 +1,6 @@
 # Story 1.3: Service Slot Configuration Feature
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -160,7 +160,41 @@ export function useDeleteSlot() {
 5. Delete a slot -> Verify removal
 
 ## Completion Status
-- [ ] Schema migration with unique constraint
-- [ ] Settings page created
-- [ ] Single & bulk slot actions implemented
-- [ ] Delete slot action implemented
+- [x] Schema migration with unique constraint
+- [x] Settings page created
+- [x] Single & bulk slot actions implemented
+- [x] Delete slot action implemented
+- [x] Server-side validation added (code review fix)
+- [x] Bulk date range UI implemented (code review fix)
+- [x] Delete confirmation dialog added (code review fix)
+
+---
+
+## Dev Agent Record
+
+### Change Log
+| Date | Change | Author |
+|------|--------|--------|
+| 2025-12-11 | Initial implementation | Dev Agent |
+| 2025-12-11 | Code review fixes: server validation, bulk UI, delete confirm | Dev Agent |
+
+### File List
+| File | Action | Description |
+|------|--------|-------------|
+| `supabase/migrations/20251211000002_slot_unique.sql` | NEW | Unique constraint on slot_time |
+| `src/app/(dashboard)/settings/slots/page.tsx` | NEW | Settings page route |
+| `src/actions/slots.ts` | NEW | Server actions with Zod validation |
+| `src/hooks/useSlots.ts` | NEW | TanStack Query hooks |
+| `src/components/features/settings/SlotConfigForm.tsx` | NEW | Form with single/bulk mode toggle, date range picker, delete confirm |
+| `src/components/providers/QueryProvider.tsx` | NEW | TanStack Query provider |
+| `src/components/ui/calendar.tsx` | NEW | shadcn calendar component |
+| `src/components/ui/form.tsx` | NEW | shadcn form component |
+| `src/components/ui/popover.tsx` | NEW | shadcn popover component |
+| `src/components/ui/table.tsx` | NEW | shadcn table component |
+| `src/components/ui/toast.tsx` | NEW | shadcn toast component |
+| `src/components/ui/toaster.tsx` | NEW | shadcn toaster component |
+| `src/components/ui/alert-dialog.tsx` | NEW | shadcn alert dialog for delete confirmation |
+| `src/hooks/use-toast.ts` | NEW | Toast hook |
+| `src/app/layout.tsx` | MODIFIED | Added QueryProvider, Toaster, updated metadata |
+| `src/types/database.types.ts` | MODIFIED | Regenerated from Supabase schema |
+| `package.json` | MODIFIED | Added TanStack Query, date-fns dependencies |

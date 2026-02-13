@@ -42,7 +42,8 @@ export async function updateSession(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
 
     // Protected Routes Protection
-    if (request.nextUrl.pathname.startsWith('/dashboard') && !user) {
+    const protectedPaths = ['/bookings', '/drivers', '/outbound', '/settings']
+    if (protectedPaths.some(path => request.nextUrl.pathname.startsWith(path)) && !user) {
         return NextResponse.redirect(new URL('/login', request.url))
     }
 

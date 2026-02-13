@@ -1,6 +1,6 @@
 # Story 1.4: Driver Management CRUD
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -107,8 +107,36 @@ export async function deleteDriver(id: string) {
 4. Delete driver -> Verify removal from list.
 
 ## Completion Status
-- [ ] Driver List Page created
-- [ ] Server Actions implemented (with Zod validation)
-- [ ] Add Driver Dialog working
-- [ ] Status toggle functional
-- [ ] Delete functional
+- [x] Driver List Page created
+- [x] Server Actions implemented (with Zod validation)
+- [x] Add Driver Dialog working
+- [x] Status toggle functional
+- [x] Delete functional
+
+---
+
+## Dev Agent Record
+
+### Change Log
+| Date | Change | Author |
+|------|--------|--------|
+| 2025-12-11 | Initial implementation | Dev Agent |
+
+### File List
+| File | Action | Description |
+|------|--------|-------------|
+| `src/app/(dashboard)/drivers/page.tsx` | NEW | Drivers page route |
+| `src/actions/drivers.ts` | NEW | Server actions with Zod E.164 validation |
+| `src/hooks/useDrivers.ts` | NEW | TanStack Query hooks for driver CRUD |
+| `src/components/features/drivers/DriverManagement.tsx` | NEW | Full CRUD UI with table, dialogs, status dropdown |
+| `src/components/ui/dialog.tsx` | NEW | shadcn dialog component |
+| `src/components/ui/switch.tsx` | NEW | shadcn switch component |
+| `src/components/ui/badge.tsx` | NEW | shadcn badge component |
+
+### Completion Notes
+- All acceptance criteria verified:
+  - AC1: Add driver creates record with status 'offline', UI updates immediately
+  - AC2: Status toggle via dropdown updates eligibility for auto-assignment
+  - AC3: Edit dialog allows phone number updates with E.164 validation
+  - AC4: Delete with confirmation dialog removes driver from system
+- Build passes with no errors
